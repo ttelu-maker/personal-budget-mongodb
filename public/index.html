@@ -1,248 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Budget</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Budget</title>
 
-    <!-- This is an SEO Change -->
-    <meta name="description" content="A personal-budget management app to help you track spending, get alerts, and stay on target.">
-    <!-- This is an SEO Change -->
-    <link rel="canonical" href="http://162.243.185.60/pb/">
-    <!-- This is an SEO Change -->
-    <meta name="robots" content="index, follow">
+  <!-- SEO -->
+  <meta name="description" content="A personal-budget management app to help you track spending, get alerts, and stay on target.">
+  <link rel="canonical" href="http://162.243.185.60/pb/">
+  <meta name="robots" content="index, follow">
 
-    <link rel="stylesheet" href="reset.css">
-    <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
+  <!-- A11y: skip link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- This is an A11y Change -->
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="menu">
+    <nav class="menu" aria-label="Main navigation">
+      <ul>
+        <li><a href="/" aria-current="page">Homepage</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/login.html">Login</a></li>
+        <li><a href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="Open Google in a new tab">Google</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <!-- This is a Semantic HTML Change -->
-    <header class="menu">
-        <!-- This is a Semantic HTML Change -->
-        <!-- This is an A11y Change -->
-        <nav class="menu" aria-label="Main navigation">
-            <ul>
-                <!-- This is an A11y Change -->
-                <li><a href="/" aria-current="page">Homepage</a></li>
-                <li><a href="/about.html">About</a></li>
-                <li><a href="/login.html">Login</a></li>
-                <!-- This is an A11y Change -->
-                <li><a href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="Open Google in a new tab">Google</a></li>
-            </ul>
-        </nav>
-    </header>
+  <section class="hero">
+    <h1>Personal Budget</h1>
+    <h2>A personal-budget management app</h2>
+  </section>
 
-    <!-- This is a Semantic HTML Change -->
-    <section class="hero">
-        <h1>Personal Budget</h1>
-        <h2>A personal-budget management app</h2>
+  <main id="main-content" class="container center">
+    <section class="page-area">
+      <article class="text-box">
+        <h1>Stay on track</h1>
+        <p>
+          Do you know where you are spending your money? If you really stop to track it down,
+          you would get surprised! Proper budget management depends on real data... and this
+          app will help you with that!
+        </p>
+      </article>
+
+      <article class="text-box">
+        <h1>Alerts</h1>
+        <p>
+          What if your clothing budget ended? You will get an alert. The goal is to never go over the budget.
+        </p>
+      </article>
+
+      <article class="text-box">
+        <h1>Results</h1>
+        <p>
+          People who stick to a financial plan, budgeting every expense, get out of debt faster!
+          Also, they live happier lives... since they spend without guilt or fear...
+          because they know it is all good and accounted for.
+        </p>
+      </article>
+
+      <article class="text-box">
+        <h1>Free</h1>
+        <p>This app is free!!! And you are the only one holding your data!</p>
+      </article>
+
+      <article class="text-box">
+        <h1>Stay on track</h1>
+        <p>
+          Do you know where you are spending your money? If you really stop to track it down,
+          you would get surprised! Proper budget management depends on real data... and this
+          app will help you with that!
+        </p>
+      </article>
+
+      <article class="text-box">
+        <h1>Alerts</h1>
+        <p>
+          What if your clothing budget ended? You will get an alert. The goal is to never go over the budget.
+        </p>
+      </article>
+
+      <article class="text-box">
+        <h1>Results</h1>
+        <p>
+          People who stick to a financial plan, budgeting every expense, get out of debt faster!
+          Also, they live happier lives... since they spend without guilt or fear...
+          because they know it is all good and accounted for.
+        </p>
+      </article>
+
+      <article class="text-box">
+        <h1>Chart</h1>
+        <p>
+          <canvas id="myChart" width="400" height="400" aria-label="Budget pie chart" role="img"></canvas>
+          <svg id="d3donut" role="img" aria-label="Budget donut chart"></svg>
+        </p>
+      </article>
     </section>
+  </main>
 
-    <!-- This is a Semantic HTML Change -->
-    <main id="main-content" class="container center">
+  <footer class="bottom">
+    <div class="center">All rights reserved &copy; Fabio Nolasco</div>
+  </footer>
 
-        <!-- This is a Semantic HTML Change -->
-        <section class="page-area">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.20.0/axios.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Stay on track</h1>
-                <p>
-                    Do you know where you are spending your money? If you really stop to track it down,
-                    you would get surprised! Proper budget management depends on real data... and this
-                    app will help you with that!
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Alerts</h1>
-                <p>
-                    What if your clothing budget ended? You will get an alert. The goal is to never go over the budget.
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Results</h1>
-                <p>
-                    People who stick to a financial plan, budgeting every expense, get out of debt faster!
-                    Also, they to live happier lives... since they expend without guilt or fear... 
-                    because they know it is all good and accounted for.
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Free</h1>
-                <p>
-                    This app is free!!! And you are the only one holding your data!
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Stay on track</h1>
-                <p>
-                    Do you know where you are spending your money? If you really stop to track it down,
-                    you would get surprised! Proper budget management depends on real data... and this
-                    app will help you with that!
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Alerts</h1>
-                <p>
-                    What if your clothing budget ended? You will get an alert. The goal is to never go over the budget.
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Results</h1>
-                <p>
-                    People who stick to a financial plan, budgeting every expense, get out of debt faster!
-                    Also, they to live happier lives... since they expend without guilt or fear... 
-                    because they know it is all good and accounted for.
-                </p>
-            </article>
-    
-            <!-- This is a Semantic HTML Change -->
-            <article class="text-box">
-                <h1>Chart</h1>
-                <p>
-                    <canvas id="myChart" width="400" height="400"></canvas>
-                    <!-- D3 donut SVG (no additional text) -->
-                    <svg id="d3donut" role="img" aria-label="Budget donut chart"></svg>
-                </p>
-            </article>
+  <!-- App script: fetch from /api/budget and render both charts -->
+  <script>
+    // Normalize to {title, value, color}
+    function normalizeItems(arr) {
+      return (arr || []).map((d, i) => ({
+        title: d.title ?? `Item ${i+1}`,
+        value: (d.value != null ? Number(d.value) : Number(d.budget ?? 0)),
+        color: d.color || '#999999'
+      })).filter(d => Number.isFinite(d.value) && d.value > 0);
+    }
 
-        </section>
+    // Fetch from DB; if it fails (e.g., during transition), try legacy /budget
+    axios.get('/api/budget')
+      .then(({ data }) => renderAll(normalizeItems(data)))
+      .catch(err => {
+        console.warn('Primary /api/budget failed, trying /budget…', err);
+        axios.get('/budget')
+          .then(({ data }) => renderAll(normalizeItems(data)))
+          .catch(e => console.error('Both /api/budget and /budget failed', e));
+      });
 
-    </main>
+    function renderAll(items) {
+      if (!items.length) {
+        console.warn('No items to render. Add docs via POST /api/budget.');
+        return;
+      }
+      const labels = items.map(d => d.title);
+      const values = items.map(d => d.value);
+      const colors = items.map(d => d.color);
 
-    <!-- This is a Semantic HTML Change -->
-    <footer class="bottom">
-        <div class="center">
-            All rights reserved &copy; Fabio Nolasco
-        </div>
-    </footer>
+      drawChartJS(labels, values, colors);
+      drawD3Donut(items);
+    }
 
-    <!-- Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.20.0/axios.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.bundle.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    // --------- Chart.js pie (uses DB colors) ----------
+    function drawChartJS(labels, values, colors) {
+      const el = document.getElementById('myChart');
+      if (!el) return console.error('#myChart not found');
+      const ctx = el.getContext('2d');
 
-    <!-- App script: Chart.js pie + animated D3 donut (labels + lines), both from /budget -->
-    <script>
-      const SLICE_COLORS = ['#ffcd56','#ff6384','#36a2eb','#fd6b19','#4bc0c0','#9966ff','#c9cbcf'];
+      new Chart(ctx, {
+        type: 'pie',
+        data: { labels, datasets: [{ data: values, backgroundColor: colors }] },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
 
-      /* ---------- Chart.js (pie) ---------- */
-      var dataSource = {
-        labels: [],
-        datasets: [{ data: [], backgroundColor: SLICE_COLORS }]
-      };
+    // --------- D3 donut (uses value + color from DB) ----------
+    function drawD3Donut(dataset) {
+      const svg = d3.select('#d3donut');
+      if (svg.empty()) return;
 
-      function createChart() {
-        var ctx = document.getElementById('myChart').getContext('2d');
-        new Chart(ctx, {
-          type: 'pie',
-          data: dataSource,
-          options: { responsive: true, maintainAspectRatio: false }
+      const baseWidth = svg.node().getBoundingClientRect().width || 600;
+      const height = 340, marginX = 80, width = baseWidth + marginX * 2;
+
+      svg.selectAll('*').remove();
+      svg.attr('width', width).attr('height', height).style('overflow', 'visible');
+
+      const radius = Math.min(baseWidth, height) / 2;
+      const g = svg.append('g').attr('transform', `translate(${width/2},${height/2})`);
+
+      const color = d3.scaleOrdinal()
+        .domain(dataset.map(d => d.title))
+        .range(dataset.map(d => d.color));
+
+      const pie = d3.pie().sort(null).value(d => d.value);
+      const arc = d3.arc().outerRadius(radius * 0.80).innerRadius(radius * 0.45);
+      const outerArc = d3.arc().outerRadius(radius * 0.95).innerRadius(radius * 0.95);
+      const data_ready = pie(dataset);
+
+      // slices with sweep animation
+      g.append('g').attr('class','slices')
+        .selectAll('path')
+        .data(data_ready)
+        .enter().append('path')
+        .attr('class','slice')
+        .attr('fill', d => color(d.data.title))
+        .each(function(d){ this._current = {startAngle: d.startAngle, endAngle: d.startAngle}; })
+        .transition().duration(1000)
+        .attrTween('d', function(d){
+          const i = d3.interpolate(this._current, d);
+          this._current = i(1);
+          return t => arc(i(t));
         });
-      }
 
-      /* ---------- D3 DONUT (animated, labels + lines) ---------- */
-      function drawD3Donut(dataset) {
-        const svg = d3.select('#d3donut');
-        if (svg.empty()) return;
+      const labelRadius = radius * 1.05;
+      const labelPad = 6;
+      const midAngle = d => d.startAngle + (d.endAngle - d.startAngle)/2;
 
-        // extra room so labels don't clip
-        const baseWidth = svg.node().getBoundingClientRect().width || 600;
-        const height = 340, marginX = 80, width = baseWidth + marginX * 2;
+      // polylines
+      g.append('g').attr('class','lines')
+        .selectAll('polyline')
+        .data(data_ready)
+        .enter().append('polyline')
+        .attr('opacity', 0)
+        .transition().delay(800).duration(600)
+        .attr('points', d => {
+          const posA = arc.centroid(d);
+          const posB = outerArc.centroid(d);
+          const posC = outerArc.centroid(d);
+          posC[0] = labelRadius * (midAngle(d) < Math.PI ? 1 : -1);
+          return [posA, posB, posC];
+        })
+        .attr('opacity', 1);
 
-        svg.selectAll('*').remove();
-        svg.attr('width', width).attr('height', height).style('overflow', 'visible');
-
-        const radius = Math.min(baseWidth, height) / 2;
-        const g = svg.append('g').attr('transform', `translate(${width/2},${height/2})`);
-
-        const color = d3.scaleOrdinal()
-          .domain(dataset.map(d => d.title))
-          .range(SLICE_COLORS);
-
-        const pie = d3.pie().sort(null).value(d => d.budget);
-        const arc = d3.arc().outerRadius(radius * 0.80).innerRadius(radius * 0.45);
-        const outerArc = d3.arc().outerRadius(radius * 0.95).innerRadius(radius * 0.95);
-        const data_ready = pie(dataset);
-
-        // --- SLICES: sweep animation ---
-        g.append('g').attr('class','slices')
-          .selectAll('path')
-          .data(data_ready)
-          .enter().append('path')
-          .attr('class','slice')
-          .attr('fill', d => color(d.data.title))
-          .each(function(d){ this._current = {startAngle: d.startAngle, endAngle: d.startAngle}; })
-          .transition().duration(1000)
-          .attrTween('d', function(d){
-            const i = d3.interpolate(this._current, d);
-            this._current = i(1);
-            return t => arc(i(t));
-          });
-
-        function midAngle(d){ return d.startAngle + (d.endAngle - d.startAngle)/2; }
-        const labelRadius = radius * 1.05;
-        const labelPad = 6;
-
-        // --- LINES: fade/slide in after slices ---
-        g.append('g').attr('class','lines')
-          .selectAll('polyline')
-          .data(data_ready)
-          .enter().append('polyline')
-          .attr('opacity', 0)
-          .transition().delay(800).duration(600)
-          .attr('points', d => {
-            const posA = arc.centroid(d);
-            const posB = outerArc.centroid(d);
-            const posC = outerArc.centroid(d);
-            posC[0] = labelRadius * (midAngle(d) < Math.PI ? 1 : -1);
-            return [posA, posB, posC];
-          })
-          .attr('opacity', 1);
-
-        // --- LABELS: fade/slide in after slices ---
-        g.append('g').attr('class','labels')
-          .selectAll('text')
-          .data(data_ready)
-          .enter().append('text')
-          .text(d => d.data.title)
-          .attr('opacity', 0)
-          .transition().delay(800).duration(600)
-          .attr('transform', d => {
-            const pos = outerArc.centroid(d);
-            pos[0] = labelRadius * (midAngle(d) < Math.PI ? 1 : -1);
-            pos[0] += (midAngle(d) < Math.PI ? labelPad : -labelPad);
-            return `translate(${pos})`;
-          })
-          .style('text-anchor', d => (midAngle(d) < Math.PI ? 'start' : 'end'))
-          .style('font', '12px Tahoma, Arial')
-          .style('fill', '#111')
-          .attr('opacity', 1);
-      }
-
-      /* ---------- Fetch once, render both charts from /budget ---------- */
-      axios.get('/budget').then(({ data }) => {
-        dataSource.labels = data.map(d => d.title);
-        dataSource.datasets[0].data = data.map(d => d.budget);
-        createChart();        // Chart.js pie
-        drawD3Donut(data);    // D3 donut with animation
-      }).catch(console.error);
-    </script>
+      // labels
+      g.append('g').attr('class','labels')
+        .selectAll('text')
+        .data(data_ready)
+        .enter().append('text')
+        .text(d => d.data.title)
+        .attr('opacity', 0)
+        .transition().delay(800).duration(600)
+        .attr('transform', d => {
+          const pos = outerArc.centroid(d);
+          pos[0] = labelRadius * (midAngle(d) < Math.PI ? 1 : -1);
+          pos[0] += (midAngle(d) < Math.PI ? labelPad : -labelPad);
+          return `translate(${pos})`;
+        })
+        .style('text-anchor', d => (midAngle(d) < Math.PI ? 'start' : 'end'))
+        .style('font', '12px Tahoma, Arial')
+        .style('fill', '#111')
+        .attr('opacity', 1);
+    }
+  </script>
 </body>
 </html>

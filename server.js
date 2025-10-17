@@ -1,31 +1,32 @@
 const express = require('express');
-const fs = require('fs');
 const path = require('path');
+const mongoose = require('mongoose');
+const cors = require('cors');
+require('dotenv').config();
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
-// Serve static files from ./public
-app.use('/', express.static('public'));
+app.use(cors());
+app.use(express.json());
 
-// Test route
-app.get('/hello', (req, res) => {
-  res.send('Hello World!');
-});
+// static site (public/)
+app.use('/', express.static(path.join(__dirname, 'public')));
 
-// Load data from budget.json on demand
-app.get('/budget', (req, res) => {
-  const filePath = path.join(__dirname, 'budget.json');
-  fs.readFile(filePath, 'utf8', (err, text) => {
-    if (err) return res.status(500).json({ error: 'Unable to load budget data' });
-    try {
-      res.json(JSON.parse(text)); // returns an ARRAY
-    } catch {
-      res.status(500).json({ error: 'Invalid JSON in budget.json' });
-    }
+// API routes
+app.use('/api/budget', require('./routes/budget'));
+
+// health routes (for quick checks)
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.get('/hello', (_req, res) => res.send('Hello World!'));
+
+// connect DB then listen
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/personalBudgetDB')
+  .then(() => {
+    console.log('✅ Connected to MongoDB');
+    app.listen(port, () => console.log(`Server at http://localhost:${port}`));
+  })
+  .catch(err => {
+    console.error('MongoDB connection error:', err.message);
+    process.exit(1);
   });
-});
-
-app.listen(port, () => {
-  console.log(`Example app listening at http://localhost:${port}`);
-});
